@@ -125,11 +125,12 @@ Static Function OpenQuery(cAliasTop)
 Local cQuery := Nil
 
 cQuery := " SELECT D2_COD, B1_DESC, B1_TIPO, B1_GRUPO, BM_DESC, D2_UM, COUNT(*) SAIDAS, SUM(D2_QUANT) D2_QUANT, SUM(D2_TOTAL) D2_TOTAL, A1_EST "                                                                                            + ;
-          " FROM " + RetSqlName("SD2") + " "                                                                                                                                                                                                + ;
+          " FROM " + RetSqlName("SD2") + " SD2 "                                                                                                                                                                                            + ;
           " INNER JOIN " + RetSqlName("SA1") + " SA1 ON A1_COD   = D2_CLIENTE AND A1_LOJA = D2_LOJA AND A1_FILIAL = '" + xFilial("SA1") + "' AND SA1.D_E_L_E_T_ = ' ' "                                                                     + ;
           " INNER JOIN " + RetSqlName("SB1") + " SB1 ON B1_COD   = D2_COD     AND B1_FILIAL = '" + xFilial("SB1") + "' AND SB1.D_E_L_E_T_ = ' ' "                                                                                           + ;
           " INNER JOIN " + RetSqlName("SBM") + " SBM ON B1_GRUPO = BM_GRUPO   AND BM_FILIAL = '" + xFilial("SBM") + "' AND SBM.D_E_L_E_T_ = ' ' "                                                                                           + ;
           " WHERE D2_TIPO = 'N' AND D2_SERVIC = ' ' "                                                                                                                                                                                       + ;
+          " AND D2_FILIAL = '" + xFilial("SD2") + "' AND SD2.D_E_L_E_T_ = ' ' "                                                                                                                                                              + ;
           " AND D2_TES IN ( SELECT F4_CODIGO FROM " + RetSqlName("SF4") + " SF4 WHERE F4_PODER3  = 'N' AND F4_TIPO = 'S' AND F4_DUPLIC  = 'S' AND F4_ESTOQUE = 'S' AND SF4.D_E_L_E_T_ = ' '  AND F4_FILIAL = '" + xFilial("SF4") + "') "    + ;
           " AND D2_EMISSAO BETWEEN '" +   Dtos(MV_PAR01) + "' AND '" +  Dtos(MV_PAR02) + "' " + ;
           " AND A1_EST     BETWEEN '" +  Upper(MV_PAR03) + "' AND '" + Upper(MV_PAR04) + "' " + ;
